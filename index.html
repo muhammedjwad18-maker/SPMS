@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سیستەمی گشتگیری دەروونی قوتابیان (SPMS)</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="auth-container" class="auth-wrapper">
+        
+        <div id="login-box" class="auth-card shadow-lg p-5">
+            <div class="text-center mb-4">
+                <div class="brand-icon-big"><i class="fa-solid fa-brain"></i></div>
+                <h3 class="mt-3 fw-bold">چوونەژوورەوی پارێزراو</h3>
+                <p class="text-muted small">سیستەمی نیشتیمانی بەڕێوەبردنی باری دەروونی</p>
+            </div>
+            <form onsubmit="handleLogin(event)">
+                <div class="mb-3">
+                    <label for="login-username" class="form-label">ناوی بەکارهێنەر (Username)</label>
+                    <input type="text" id="login-username" class="form-control" placeholder="ناوی بەکارهێنەر بنووسە" title="ناوی بەکارهێنەر بۆ چوونەژوورەوە" required>
+                </div>
+                <div class="mb-4">
+                    <label for="login-password" class="form-label">تێپەڕەوشە (Password)</label>
+                    <input type="password" id="login-password" class="form-control" placeholder="••••••••" title="تێپەڕەوشە بۆ چوونەژوورەوە" required>
+                </div>
+                <button type="submit" class="btn btn-accent w-100 py-2 fw-bold mb-3">چوونەژوورەوە</button>
+                <div class="text-center">
+                    <span class="text-muted small">ئەکاونتت نییە؟</span> 
+                    <button type="button" class="btn btn-link btn-sm p-0 text-accent fw-bold" onclick="toggleAuthScreens('register')">دروستکردنی ئەکاونت</button>
+                </div>
+            </form>
+        </div>
+
+        <div id="register-box" class="auth-card shadow-lg p-4 d-none">
+            <div class="text-center mb-3">
+                <h4 class="fw-bold">دروستکردنی ئەکاونتی نوێ</h4>
+                <p class="text-muted small">زانیارییەکانت بە دروستی پڕبکەرەوە</p>
+            </div>
+            <form onsubmit="handleRegister(event)">
+                <div class="mb-2">
+                    <label for="reg-fullname" class="form-label">ناوی تەواو</label>
+                    <input type="text" id="reg-fullname" class="form-control form-control-sm" placeholder="ناوی تەواو بنووسە" title="ناوی تەواوی بەکارهێنەری نوێ" required>
+                </div>
+                <div class="mb-2">
+                    <label for="reg-username" class="form-label">ناوی بەکارهێنەر (بە ئینگلیزی)</label>
+                    <input type="text" id="reg-username" class="form-control form-control-sm" placeholder="بۆ نموونە: danya_2026" title="ناوی بەکارهێنەر بە زمانی ئینگلیزی" required>
+                </div>
+                <div class="mb-2">
+                    <label for="reg-role" class="form-label">جۆری ئەکاونت (ڕۆڵ)</label>
+                    <select id="reg-role" class="form-select form-select-sm" onchange="handleRoleFieldsVisibility()" title="دیاریکردنی ڕۆڵی ئەکاونت" required>
+                        <option value="STUDENT">قوتابی (Student)</option>
+                        <option value="PARENT">دایباب (Parent)</option>
+                        <option value="PSYCHOLOGIST">دەروونناس (Psychologist)</option>
+                        <option value="ADMIN">سەرپەرشتیار (Admin)</option>
+                    </select>
+                </div>
+                
+                <div id="student-fields" class="row g-2 mb-2">
+                    <div class="col-6">
+                        <label for="reg-grade" class="form-label">پۆل</label>
+                        <select id="reg-grade" class="form-select form-select-sm" title="دیاریکردنی پۆلی خوێندن">
+                            <option value="پۆلی ١">پۆلی ١</option>
+                            <option value="پۆلی ٢">پۆلی ٢</option>
+                            <option value="پۆلی ٣">پۆلی ٣</option>
+                            <option value="پۆلی ٤">پۆلی ٤</option>
+                            <option value="پۆلی ٥">پۆلی ٥</option>
+                            <option value="پۆلی ٦">پۆلی ٦</option>
+                            <option value="پۆلی ٧">پۆلی ٧</option>
+                            <option value="پۆلی ٨">پۆلی ٨</option>
+                            <option value="پۆلی ٩">پۆلی ٩</option>
+                            <option value="پۆلی ١٠">پۆلی ١٠</option>
+                            <option value="پۆلی ١١">پۆلی ١١</option>
+                            <option value="پۆلی ١٢">پۆلی ١٢</option>
+                        </select>
+                    </div>
+                    <div class="col-6">
+                        <label for="reg-group" class="form-label">گروپ</label>
+                        <select id="reg-group" class="form-select form-select-sm" title="دیاریکردنی گروپی خوێندن">
+                            <option value="گروپی ا">گروپی ا</option>
+                            <option value="گروپی ب">گروپی ب</option>
+                            <option value="گروپی ج">گروپی ج</option>
+                            <option value="گروپی د">گروپی د</option>
+                            <option value="گروپی ه">گروپی ها</option>
+                            <option value="گروپی و">گروپی و</option>
+                            <option value="گروپی ز">گروپی ز</option>
+                            <option value="گروپی ح">گروپی ح</option>
+                            <option value="گروپی ی">گروپی ی</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="parent-fields" class="mb-2 d-none">
+                    <label for="reg-child-username" class="form-label text-info fw-bold"><i class="fa-solid fa-link"></i> ناوی بەکارهێنەری منداڵەکەت (Student Username)</label>
+                    <input type="text" id="reg-child-username" class="form-control form-control-sm border-info" placeholder="یوزەرنەیمی منداڵەکەت بنووسە" title="ناوی بەکارهێنەری منداڵ بۆ بەستنەوە">
+                </div>
+
+                <div id="security-code-wrapper" class="mb-2 d-none">
+                    <label for="reg-access-code" class="form-label text-danger fw-bold"><i class="fa-solid fa-key"></i> کۆدی ڕێگەپێدانی ستاف</label>
+                    <input type="password" id="reg-access-code" class="form-control form-control-sm border-danger" placeholder="کۆدی نهێنی ستاف" title="کۆدی پاراستنی تایبەت بە ستاف">
+                </div>
+
+                <div class="mb-3">
+                    <label for="reg-password" class="form-label">تێپەڕەوشە (پاسۆرد)</label>
+                    <input type="password" id="reg-password" class="form-control form-control-sm" placeholder="••••••••" title="تێپەڕەوشەی نوێی ئەکاونت" required>
+                </div>
+                <button type="submit" class="btn btn-primary w-100 btn-sm py-2 fw-bold mb-2">تۆمارکردنی ئەکاونت</button>
+                <div class="text-center">
+                    <button type="button" class="btn btn-link btn-sm p-0 text-primary" onclick="toggleAuthScreens('login')">گەڕانەوە بۆ چوونەژوورەوە</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="app-screen" class="d-none">
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark-enterprise p-3 shadow-sm">
+            <div class="container-fluid">
+                <a class="navbar-brand fw-bold" href="#"><i class="fa-solid fa-brain text-accent me-2"></i> بۆردی نیشتیمانی SPMS</a>
+                <div class="d-flex align-items-center gap-2">
+                    <span id="nav-user-info" class="text-light small">--</span>
+                    <span class="badge bg-light text-dark" id="user-role-badge">--</span>
+                    <button class="btn btn-sm btn-outline-light" onclick="showProfileModal()"><i class="fa-solid fa-user-gear"></i> پاسۆرد</button>
+                    <button class="btn btn-sm btn-outline-danger" onclick="logout()"><i class="fa-solid fa-sign-out"></i> دەرچوون</button>
+                </div>
+            </div>
+        </nav>
+
+        <div class="container-fluid my-4">
+            <div class="row g-4">
+                
+                <div id="portal-ADMIN" class="portal-view d-none col-12">
+                    <div class="card card-custom p-4 shadow-sm text-center">
+                        <h4 class="fw-bold text-primary mb-3"><i class="fa-solid fa-gears"></i> کۆنترۆڵی گشتی داتابەیس</h4>
+                        <div class="d-flex justify-content-center gap-2">
+                            <button class="btn btn-dark" onclick="downloadBackup()"><i class="fa-solid fa-download"></i> داگرتنی Backup (JSON)</button>
+                            <button class="btn btn-danger" onclick="clearAllData()"><i class="fa-solid fa-trash-can"></i> سڕینەوەی داتابەیس</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="portal-PSYCHOLOGIST" class="portal-view d-none col-12">
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <div class="card card-custom p-4 shadow-sm mb-4 border-start border-4 border-success">
+                                <h5 class="fw-bold text-success mb-3"><i class="fa-solid fa-plus-circle"></i> دانانی پرسیاری نوێ</h5>
+                                <form onsubmit="handleCreateQuestion(event)">
+                                    <div class="mb-3">
+                                        <label for="new-question-text" class="form-label small">دەقی پرسیارەکە بنووسە:</label>
+                                        <input type="text" id="new-question-text" class="form-control form-control-sm" placeholder="بۆ نموونە: هەست بە دڵەڕاوکێ دەکەیت؟" title="تێکستی پرسیاری نوێ" required>
+                                    </div>
+                                    <button type="submit" class="btn btn-success btn-sm w-100 fw-bold">بڵاوکردنەوەی پرسیار</button>
+                                </form>
+                                <hr>
+                                <h6 class="fw-bold mb-2">پرسیارە چالاکەکان:</h6>
+                                <ul id="psych-questions-list" class="list-group list-group-flush small"></ul>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="card card-custom p-4 shadow-sm mb-4">
+                                <h5 class="fw-bold text-dark mb-3"><i class="fa-solid fa-clipboard-list"></i> وەڵامی دەروونی قوتابیان</h5>
+                                <div class="table-responsive" style="max-height: 400px; overflow-y: auto;">
+                                    <table class="table align-middle small">
+                                        <thead class="table-light">
+                                            <tr>
+                                                <th>قوتابی</th>
+                                                <th>پۆل/گروپ</th>
+                                                <th>وەڵامەکان</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="psych-survey-table"></tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="card card-custom shadow-sm chat-card">
+                                <div class="card-header bg-success text-white fw-bold"><i class="fa-solid fa-comments"></i> ژووری ڕاوێژکاری دەروونی</div>
+                                <div class="card-body chat-body" id="psych-chat-box"></div>
+                                <div class="card-footer p-2">
+                                    <div class="input-group">
+                                        <select id="chat-target-student" class="form-select form-select-sm" style="max-width: 120px;" title="دیاریکردنی قوتابی"></select>
+                                        <input type="text" id="psych-chat-msg" class="form-control form-control-sm" placeholder="پەیام بنووسە..." title="تێکستی نامە">
+                                        <button class="btn btn-success btn-sm" onclick="sendChatMessage('PSYCHOLOGIST')">ناردن</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="portal-PARENT" class="portal-view d-none col-12">
+                    <div class="card card-custom p-4 shadow-sm mb-4 bg-light">
+                        <h4 class="fw-bold text-info"><i class="fa-solid fa-children text-accent"></i> پانێڵی خێزانی پارێزراو</h4>
+                        <p class="m-0 text-muted small" id="parent-bound-info">منداڵی بەستراو: بار دەکرێت...</p>
+                    </div>
+                    <div class="card card-custom p-4 shadow-sm">
+                        <h5 class="fw-bold mb-3"><i class="fa-solid fa-square-poll-horizontal text-primary"></i> دەرەنجامی تاقیکردنەوەی منداڵەکەت</h5>
+                        <div id="parent-child-status" class="alert alert-secondary m-0">هیچ وەڵامێک نەدۆزرایەوە.</div>
+                    </div>
+                </div>
+
+                <div id="portal-STUDENT" class="portal-view d-none col-12">
+                    <div class="row g-3">
+                        <div class="col-md-7">
+                            <div class="card card-custom p-4 shadow-sm">
+                                <h4 class="fw-bold text-dark mb-2"><i class="fa-solid fa-file-medical text-accent"></i> ڕاپرسی باری دەروونی نیشتیمانی</h4>
+                                <p class="text-muted small">تکایە بە ڕاستگۆیی وەڵامی ئەم پرسیارانە بدەرەوە کە لەلایەن دەروونناسەوە نێردراون:</p>
+                                <hr>
+                                <form id="psych-survey-form" onsubmit="submitSurvey(event)">
+                                    <div id="dynamic-questions-container"></div>
+                                    <button type="submit" class="btn btn-accent btn-sm px-4 fw-bold mt-3">ناردنی وەڵامەکان</button>
+                                </form>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-5">
+                            <div class="card card-custom shadow-sm chat-card">
+                                <div class="card-header bg-accent text-white fw-bold"><i class="fa-solid fa-comment-medical"></i> گفتوگۆی ڕاستەوخۆ لەگەڵ دەروونناس</div>
+                                <div class="card-body chat-body" id="student-chat-box"></div>
+                                <div class="card-footer p-2">
+                                    <div class="input-group">
+                                        <input type="text" id="student-chat-msg" class="form-control form-control-sm" placeholder="نامەیەک بنووسە..." title="تێکستی نامەی قوتابی">
+                                        <button class="btn btn-accent btn-sm fw-bold" onclick="sendChatMessage('STUDENT')">ناردن</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div id="profile-modal" class="custom-modal-overlay d-none">
+        <div class="custom-modal-card p-4 shadow-lg">
+            <h5 class="fw-bold mb-3"><i class="fa-solid fa-user-shield text-accent"></i> گۆڕینی تێپەڕەوشە</h5>
+            <form onsubmit="handleChangePassword(event)">
+                <div class="mb-2">
+                    <label for="old-password" class="form-label text-dark small">تێپەڕەوشەی کۆن</label>
+                    <input type="password" id="old-password" class="form-control form-control-sm" placeholder="پاسۆردی کۆن" title="تێپەڕەوشەی کۆن بۆ گۆڕین" required>
+                </div>
+                <div class="mb-2">
+                    <label for="new-password" class="form-label text-dark small">تێپەڕەوشەی نوێ</label>
+                    <input type="password" id="new-password" class="form-control form-control-sm" placeholder="پاسۆردی نوێ" title="تێپەڕەوشەی نوێ بۆ جێگیرکردن" required>
+                </div>
+                <div class="d-flex justify-content-end gap-2 mt-3">
+                    <button type="button" class="btn btn-sm btn-secondary" onclick="hideProfileModal()">داخستن</button>
+                    <button type="submit" class="btn btn-sm btn-accent">پاشەکەوتکردن</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

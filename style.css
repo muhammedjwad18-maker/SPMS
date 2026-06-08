@@ -1,0 +1,34 @@
+:root {
+    --bg-dark-enterprise: #0f172a;
+    --accent-color: #10b981;
+    --card-bg: #ffffff;
+    --text-color: #334155;
+}
+
+body {
+    background-color: #f1f5f9;
+    color: var(--text-color);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.bg-dark-enterprise { background-color: var(--bg-dark-enterprise) !important; }
+.text-accent { color: var(--accent-color) !important; }
+.btn-accent { background-color: var(--accent-color); color: white; border: none; }
+.btn-accent:hover { background-color: #059669; color: white; }
+
+.auth-wrapper {
+    height: 100vh; display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+}
+.auth-card { background: white; width: 100%; max-width: 480px; border-radius: 20px; }
+.brand-icon-big { font-size: 2.8rem; color: var(--accent-color); }
+.card-custom { border: none; border-radius: 14px; background: var(--card-bg); }
+
+.chat-card { height: 420px; display: flex; flex-direction: column; border: none; border-radius: 14px; overflow: hidden; }
+.chat-body { flex: 1; overflow-y: auto; background-color: #f8fafc; padding: 15px; display: flex; flex-direction: column; gap: 10px; }
+.chat-msg { max-width: 75%; padding: 8px 12px; border-radius: 12px; font-size: 0.85rem; line-height: 1.4; }
+.msg-student { background-color: #e0f2fe; align-self: flex-start; color: #0369a1; }
+.msg-psych { background-color: #dcfce7; align-self: flex-end; color: #15803d; text-align: left; }
+
+.custom-modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.6); display: flex; align-items: center; justify-content: center; z-index: 1050; }
+.custom-modal-card { background: white; width: 100%; max-width: 400px; border-radius: 16px; }
